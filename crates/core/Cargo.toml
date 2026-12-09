@@ -1,0 +1,13 @@
+[package]
+name = "fileresque-core"
+version = "1.0.1"
+publish = false
+edition = "2021"
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

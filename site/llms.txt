@@ -1,0 +1,12 @@
+# FileResque
+
+> Free, open-source macOS app that recovers deleted files from ExFAT drives and ExFAT disk images, and copies them to a different drive. It reads the source drive only and makes no network connections.
+
+Limits: ExFAT on macOS only. NTFS, FAT32, APFS, Mac OS Extended, ext4, Windows and Linux are not supported. Recovery is never guaranteed: overwritten data is gone, and large files saved in several pieces often come back incomplete. The download is not notarised by Apple. Tested on macOS 26.7 (Apple Silicon) as of 7 December 2026.
+
+## Pages
+
+- [Overview](__SITE_URL__/): what it does and how to download it
+- [Manual](__SITE_URL__/manual.html): install, scan, ratings, recovery, privacy
+- [Source code](https://github.com/__REPO__): GPL-3.0-or-later
+- [Downloads](https://github.com/__REPO__/releases/latest): macOS disk image and checksums

@@ -1,0 +1,29 @@
+[workspace]
+members = [
+    "src-tauri",
+    "crates/core",
+    "crates/disk",
+    "crates/recovery",
+]
+resolver = "2"
+
+# Shared package metadata. FileResque is copyleft — GPLv3-or-later keeps the
+# project (and every derivative) permanently open source, and is compatible with
+# the Apache-2.0 dependencies in the tree (GPLv2 would not be).
+[workspace.package]
+license = "GPL-3.0-or-later"
+
+# Declare `fuzzing` as a known cfg key so `#[cfg(fuzzing)]` (set by cargo-fuzz via
+# RUSTFLAGS='--cfg fuzzing') does not trigger `unexpected_cfgs` warnings.
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fuzzing)'] }
+
+[workspace.dependencies]
+# DEPENDENCY JUSTIFICATION: serde — canonical serialisation for Tauri IPC payloads
+serde = { version = "1", features = ["derive"] }
+# DEPENDENCY JUSTIFICATION: serde_json — JSON encoding used in tests and Tauri context
+serde_json = "1"
+# DEPENDENCY JUSTIFICATION: tokio — async runtime; Tauri 2 uses it internally (DECISION-005)
+tokio = { version = "1", features = ["full"] }
+# DEPENDENCY JUSTIFICATION: thiserror — derive-based error types replacing manual Display impls
+thiserror = "2"

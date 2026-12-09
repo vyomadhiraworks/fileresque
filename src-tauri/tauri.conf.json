@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FileResque",
+  "version": "1.0.1",
+  "identifier": "app.fileresque",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "bun dev",
+    "beforeBuildCommand": "bun run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "FileResque",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "hiddenTitle": true,
+        "titleBarStyle": "Overlay",
+        "decorations": true
+      }
+    ],
+    "macOSPrivateApi": false
+  },
+  "plugins": {
+    "shell": {
+      "open": "x-apple\\.systempreferences:com\\.apple\\.preference\\.security\\?Privacy_AllFiles"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "Vyoma Dhira Works",
+    "copyright": "© 2026 Vyoma Dhira Works",
+    "homepage": "https://vyomadhiraworks.com",
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "entitlements": "entitlements.mac.plist",
+      "signingIdentity": "-",
+      "minimumSystemVersion": "12.0"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    }
+  }
+}

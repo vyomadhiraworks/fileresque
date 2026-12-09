@@ -1,0 +1,613 @@
+<!doctype html>
+<!--
+  FileResque — GitHub Pages landing page. "Rescue Beacon" theme:
+  matte-white / clinical-clean base + warm amber glow accent.
+
+  __REPO__ and __SITE_URL__ are filled in by .github/workflows/pages.yml, so the
+  page follows whichever repository (and custom domain) publishes it.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FileResque — recover deleted files from ExFAT drives on macOS</title>
+    <meta
+      name="description"
+      content="A native macOS app that scans ExFAT drives for deleted files, estimates how likely each one is to come back, and recovers it to another drive. Free, open source, fully offline."
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta property="og:title" content="FileResque — recover deleted files on macOS" />
+    <meta
+      property="og:description"
+      content="See recovery odds up front, then restore safely to another drive. Free, open source, works completely offline."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/mascot.png" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "FileResque",
+        "description": "Recovers deleted files from ExFAT drives and disk images on macOS. Works offline.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 12 or later",
+        "softwareVersion": "1.0.1",
+        "author": { "@type": "Organization", "name": "Vyoma Dhira Works", "url": "https://vyomadhiraworks.com" },
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "__SITE_URL__/",
+        "downloadUrl": "https://github.com/__REPO__/releases/download/v1.0.1/FileResque_1.0.1_universal.dmg"
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #f7f8fa;
+        --surface: #ffffff;
+        --ink: #1c2530;
+        --muted: #5b6675;
+        --line: #e4e8ee;
+        --link: #b45309;
+        --mauve: #6d28d9;
+        --amber: #ffb020;
+        --amber-dark: #f59410;
+        --amber-soft: #ffd873;
+        --coral: #ff8a3d;
+        --green: #2f9e5f;
+        --radius: 16px;
+        --maxw: 1080px;
+        --font:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font);
+        color: var(--ink);
+        background:
+          radial-gradient(900px 500px at 50% -8%, #fff6e6 0%, transparent 62%),
+          var(--bg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      :focus-visible {
+        outline: 3px solid var(--mauve);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ── Header ─────────────────────────────────────────────── */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--bg) 80%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand .mark {
+        width: 36px;
+        height: 36px;
+      }
+      .wordmark {
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+      .wordmark b {
+        color: var(--link);
+        font-weight: 700;
+      }
+      .nav-links {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        font-size: 15px;
+      }
+      .nav-links a {
+        color: var(--muted);
+      }
+
+      /* ── Hero ───────────────────────────────────────────────── */
+      .hero {
+        padding: 80px 0 56px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--coral);
+        background: #fff2e3;
+        border: 1px solid #ffdcc0;
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 20px;
+      }
+      h1 {
+        font-size: clamp(34px, 5.2vw, 52px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 0 0 18px;
+        font-weight: 800;
+      }
+      .lede {
+        font-size: clamp(17px, 2.2vw, 19px);
+        color: var(--muted);
+        max-width: 52ch;
+        margin: 0 0 30px;
+      }
+      .cta {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition:
+          transform 0.12s ease,
+          box-shadow 0.12s ease,
+          background 0.12s ease;
+      }
+      .btn:hover {
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        background: var(--amber);
+        color: var(--ink); /* white fails on amber (1.83:1); ink is 8.46:1 */
+        box-shadow: 0 8px 20px -8px rgba(255, 176, 32, 0.55);
+      }
+      .btn-primary:hover {
+        background: var(--amber-dark);
+      }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--line);
+      }
+      .btn-secondary:hover {
+        border-color: var(--muted);
+      }
+      .req {
+        margin-top: 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .firstrun {
+        margin-top: 18px;
+        font-size: 13px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--amber);
+        border-radius: 10px;
+        padding: 12px 16px;
+        max-width: 46ch;
+      }
+      .firstrun b {
+        color: var(--ink);
+      }
+
+      /* ── Mascot ─────────────────────────────────────────────── */
+      .mascot-wrap {
+        display: flex;
+        justify-content: center;
+      }
+      .mascot {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        filter: drop-shadow(0 24px 40px rgba(28, 37, 48, 0.14));
+      }
+
+      /* ── Sections ───────────────────────────────────────────── */
+      section {
+        padding: 72px 0;
+      }
+      h2 {
+        font-size: clamp(26px, 4vw, 34px);
+        letter-spacing: -0.01em;
+        text-align: center;
+        margin: 0 0 12px;
+        font-weight: 800;
+      }
+      .sub {
+        text-align: center;
+        color: var(--muted);
+        max-width: 56ch;
+        margin: 0 auto 48px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 26px;
+        box-shadow: 0 1px 2px rgba(28, 37, 48, 0.04);
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .chip {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 16px;
+        font-size: 20px;
+        background: #fff4e0;
+        border: 1px solid #ffe1bd;
+      }
+
+      /* ── Steps ──────────────────────────────────────────────── */
+      .band-light {
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        counter-reset: step;
+      }
+      .step {
+        padding: 24px;
+      }
+      .step::before {
+        counter-increment: step;
+        content: counter(step);
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--amber);
+        color: var(--ink);
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      .step h3 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      /* ── Privacy band ───────────────────────────────────────── */
+      .band {
+        text-align: center;
+        background: linear-gradient(180deg, #fffaf0, var(--bg));
+        border-top: 1px solid var(--line);
+      }
+      .band .tag {
+        display: inline-block;
+        font-family: var(--mono);
+        color: #a9600b;
+        background: #fff2d6;
+        border: 1px solid #ffe1a8;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 14px;
+      }
+
+      /* ── Honesty note ───────────────────────────────────────── */
+      .note {
+        max-width: 68ch;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--amber);
+        border-radius: 12px;
+        padding: 22px 26px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .note b {
+        color: var(--ink);
+      }
+
+      /* ── Footer ─────────────────────────────────────────────── */
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 36px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .foot a {
+        color: var(--muted);
+      }
+
+      @media (max-width: 820px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+          padding-top: 56px;
+        }
+        .lede {
+          margin-inline: auto;
+        }
+        .cta {
+          justify-content: center;
+        }
+        .firstrun {
+          margin-inline: auto;
+        }
+        .mascot-wrap {
+          order: -1;
+        }
+        .grid,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .nav-links a:not(.gh) {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .fade {
+          animation: fade 0.6s ease both;
+        }
+        .float {
+          animation: float 5s ease-in-out infinite;
+        }
+        @keyframes fade {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        @keyframes float {
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-10px);
+          }
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="wrap nav">
+        <span class="brand">
+          <img class="mark" src="favicon.png" width="36" height="36" alt="" />
+          <span class="wordmark">File<b>Resque</b></span>
+        </span>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="manual.html">Manual</a>
+          <a class="gh" href="https://github.com/__REPO__">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ── Hero ─────────────────────────────────────────────── -->
+      <section class="hero wrap">
+        <div class="fade">
+          <span class="eyebrow">Recovery utility for macOS</span>
+          <h1>A calm hand when a file goes missing.</h1>
+          <p class="lede">
+            FileResque scans your disk for deleted files, tells you honestly how
+            likely each one is to come back, and restores it safely to another
+            drive. No account, no upload, no false hope.
+          </p>
+          <div class="cta">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/__REPO__/releases/download/v1.0.1/FileResque_1.0.1_universal.dmg"
+            >
+              ↓ Download v1.0.1 for macOS
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/__REPO__"
+            >
+              View source on GitHub
+            </a>
+          </div>
+          <p class="req">For ExFAT drives · Tested on macOS 26.7 (Apple Silicon) as of 7 December 2026 · Windows and Linux not available yet</p>
+          <p class="firstrun">
+            <b>First launch:</b> this free build is not notarised by Apple, so macOS
+            blocks it the first time. Go to System Settings → Privacy &amp; Security →
+            <b>Open Anyway</b>. <a href="manual.html#install">Details</a>
+          </p>
+        </div>
+
+        <!-- Beetle mascot, same art as the app icon. -->
+        <div class="mascot-wrap">
+          <img
+            class="mascot float"
+            src="mascot.png"
+            width="640"
+            height="640"
+            alt="FileResque mascot: a friendly white robot beetle carrying a document on its back."
+          />
+        </div>
+      </section>
+
+      <!-- ── Features ─────────────────────────────────────────── -->
+      <section id="features">
+        <div class="wrap">
+          <h2>Built for the moment a file goes missing</h2>
+          <p class="sub">
+            Calm competence over panic: find the drive, show what's recoverable,
+            and get out of your way.
+          </p>
+          <div class="grid">
+            <div class="card">
+              <div class="chip" aria-hidden="true">🎯</div>
+              <h3>Recovery odds up front</h3>
+              <p>Each file is marked Likely, Maybe or Unlikely before you recover it. It is an estimate, not a promise.</p>
+            </div>
+            <div class="card">
+              <div class="chip" aria-hidden="true">🔒</div>
+              <h3>Never touches the network</h3>
+              <p>
+                FileResque makes zero network calls. Your file names and data stay
+                on your machine — there's nothing to upload and nowhere to leak.
+              </p>
+            </div>
+            <div class="card">
+              <div class="chip" aria-hidden="true">🧭</div>
+              <h3>Safe by design</h3>
+              <p>Reads the source drive without writing to it, recovers only to a different drive, and records a SHA-256 digest of each recovered file.</p>
+            </div>
+            <div class="card">
+              <div class="chip" aria-hidden="true">🗂️</div>
+              <h3>ExFAT drives</h3>
+              <p>Version 1.0 scans external ExFAT drives and ExFAT disk images. Other file systems are not supported yet.</p>
+            </div>
+            <div class="card">
+              <div class="chip" aria-hidden="true">⚡</div>
+              <h3>Browse like Finder</h3>
+              <p>Walk the folders where files used to be, pick files or whole folders, and recover them with their structure.</p>
+            </div>
+            <div class="card">
+              <div class="chip" aria-hidden="true">💛</div>
+              <h3>Free and open source</h3>
+              <p>
+                GPLv3 — no licence key, no trial wall, no upsell. Read the code,
+                build it yourself, or send a patch.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── How it works ─────────────────────────────────────── -->
+      <section id="how" class="band-light">
+        <div class="wrap">
+          <h2>Three steps</h2>
+          <p class="sub">From "oh no" to "got it back" without a manual.</p>
+          <div class="steps">
+            <div class="step">
+              <h3>Pick a drive</h3>
+              <p>Choose the ExFAT drive the files were on, start a scan and enter your administrator password.</p>
+            </div>
+            <div class="step">
+              <h3>Find your files</h3>
+              <p>Open folders from the top of the drive, or search. Filter by images, video, audio or documents.</p>
+            </div>
+            <div class="step">
+              <h3>Recover them</h3>
+              <p>Tick what you want and choose a folder on a different drive.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Privacy band ─────────────────────────────────────── -->
+      <section class="band">
+        <div class="wrap">
+          <h2>Your data never leaves your Mac</h2>
+          <p class="sub" style="margin-bottom: 20px;">
+            Recovery software asks for the keys to your whole disk. FileResque
+            earns that trust by staying completely offline.
+          </p>
+          <span class="tag">// Zero network. Ever.</span>
+        </div>
+      </section>
+
+      <!-- ── Honesty note ─────────────────────────────────────── -->
+      <section>
+        <div class="wrap">
+          <p class="note">
+            <b>Before you scan:</b> if a file really matters, stop using the drive
+            it was on right away. Every time the disk writes new data, it can land
+            on top of what you're trying to recover. FileResque cannot promise a file
+            back — deletion, TRIM on SSDs, and reuse all work against recovery — but
+            it will tell you the truth about your odds instead of selling you false
+            hope.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>© 2026 <a href="https://vyomadhiraworks.com">Vyoma Dhira Works</a> · GPLv3 · Not affiliated with Apple Inc.</span>
+        <span>
+          <a href="https://github.com/__REPO__">GitHub</a> ·
+          <a href="https://github.com/__REPO__/releases/latest">Downloads</a> ·
+          <a href="https://github.com/__REPO__/issues">Report an issue</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+# Rust
+/target/
+/crates/*/target/
+
+# Node / pnpm
+node_modules/
+.pnpm-store/
+
+# SvelteKit
+.svelte-kit/
+dist/
+build/
+
+# Tauri
+src-tauri/target/
+src-tauri/WixTools/
+src-tauri/gen/
+
+# macOS
+.DS_Store
+**/.DS_Store
+*.dmg
+
+# IDE
+.idea/
+.vscode/settings.json
+*.swp
+
+# Coverage
+lcov.info
+coverage/
+
+# Smoke-test artifacts (make smoke)
+.smoke/
+
+# Local AI assistant files
+.claude/
+CLAUDE.md

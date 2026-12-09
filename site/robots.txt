@@ -1,0 +1,5 @@
+# Crawlers only read this at the root of a domain (a custom domain or subdomain).
+User-agent: *
+Allow: /
+
+Sitemap: __SITE_URL__/sitemap.xml

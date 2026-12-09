@@ -1,0 +1,162 @@
+name: CI
+
+# Only macOS is supported, so anything that compiles the app runs on macOS.
+# The Rust version comes from rust-toolchain.toml. The app embeds the built
+# frontend, so `bun run build` comes before any step that compiles it.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: bun install
+        run: bun install --frozen-lockfile
+
+      - name: frontend build
+        run: bun run build
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: cargo fmt check
+        run: cargo fmt --all -- --check
+
+      - name: biome ci
+        run: bun biome ci .
+
+      - name: svelte-check
+        run: bun run check
+
+  test:
+    name: Test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: bun install
+        run: bun install --frozen-lockfile
+
+      - name: frontend build
+        run: bun run build
+
+      - name: cargo test
+        run: cargo test --workspace
+
+      - name: vitest
+        run: bun vitest run
+
+  coverage:
+    name: Coverage
+    runs-on: macos-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@cargo-llvm-cov
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: bun install
+        run: bun install --frozen-lockfile
+
+      - name: frontend build
+        run: bun run build
+
+      - name: cargo coverage
+        run: cargo llvm-cov --workspace --lcov --output-path lcov.info --fail-under-lines 80
+
+      - name: vitest coverage
+        run: bun vitest run --coverage
+        # Frontend coverage threshold enforced in vite.config.ts (70%)
+
+      - name: Upload Rust coverage
+        uses: codecov/codecov-action@v5
+        with:
+          files: lcov.info
+          fail_ci_if_error: false
+
+  security:
+    name: Security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      # Advisories (RustSec CVEs / unmaintained / yanked) + license + source
+      # policy, all driven by deny.toml. Fails on any high/critical advisory.
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@cargo-deny
+
+      - name: cargo deny check
+        run: cargo deny check
+
+      # A second, independently maintained advisory view (P5-T05). Vulnerabilities
+      # fail the job; "unmaintained" and "unsound" warnings from Tauri's own
+      # dependencies are only printed.
+      - name: Install cargo-audit
+        uses: taiki-e/install-action@cargo-audit
+
+      - name: cargo audit
+        run: cargo audit
+
+  build-mac:
+    name: Build (macOS)
+    runs-on: macos-latest
+    needs: [lint, test]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: bun install
+        run: bun install --frozen-lockfile
+
+      - name: frontend build
+        run: bun run build
+
+      - name: cargo build (macOS)
+        run: cargo build --workspace

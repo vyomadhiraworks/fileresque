@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FileResque 1.0 manual</title>
+    <meta name="description" content="How to recover deleted files from an ExFAT drive on macOS with FileResque: install, scan, understand the ratings, recover." />
+    <link rel="canonical" href="__SITE_URL__/manual.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <style>
+      body { margin: 0 auto; max-width: 68ch; padding: 32px 20px 64px; background: #f7f8fa; color: #1c2530; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      a { color: #b45309; }
+      h1 { line-height: 1.2; }
+      h2 { margin-top: 32px; font-size: 20px; }
+      code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+      .note { background: #fff; border-left: 3px solid #ffb020; border-radius: 8px; padding: 14px 18px; }
+    </style>
+  </head>
+  <body>
+    <p><a href="index.html">← FileResque</a></p>
+<h1>FileResque 1.0 manual</h1>
+<p>FileResque looks for files you deleted from an ExFAT drive and copies them to another drive.</p>
+<p class="note"><b>Stop using the drive now.</b> Anything written to it, even a small file, can land on top of what you want back. Do not save recovered files to it and do not copy new files onto it.</p>
+
+<h2>What works</h2>
+<ul>
+<li>macOS with an external ExFAT drive, or an ExFAT disk image.</li>
+<li>Not yet: NTFS, FAT32, APFS, Mac OS Extended, ext4, Windows, Linux.</li>
+<li>Tested on macOS 26.7 (Apple Silicon) with an external drive over Thunderbolt, as of 7 December 2026. The download also contains an Intel build for macOS 12 or later, which has not been tested.</li>
+</ul>
+
+<h2 id="install">Install</h2>
+<ol>
+<li><a href="https://github.com/__REPO__/releases/download/v1.0.1/FileResque_1.0.1_universal.dmg">Download the installer</a> (<code>.dmg</code>).</li>
+<li>Optional check: run <code>shasum -a 256</code> on the file and compare it with <code>SHA256SUMS.txt</code> from the <a href="https://github.com/__REPO__/releases/latest">releases page</a>.</li>
+<li>Open the <code>.dmg</code> and drag FileResque to Applications.</li>
+<li>Open it. macOS blocks it because it is not notarised by Apple. Go to System Settings, Privacy &amp; Security, and choose <b>Open Anyway</b>.</li>
+</ol>
+
+<h2>Scan</h2>
+<ol>
+<li>Plug in the drive and select it in the left panel.</li>
+<li>Click <b>Scan</b> and enter your administrator password. FileResque opens the drive for reading only.</li>
+<li>After the scan, a bar shows the recovery check running over the files.</li>
+</ol>
+<p>If it still reports a permission problem, add FileResque under System Settings, Privacy &amp; Security, Full Disk Access, then reopen the app.</p>
+
+<h2>Find your files</h2>
+<ul>
+<li>Folders start at the top of the drive. Click one to open it; use the path bar to go back.</li>
+<li>Files you removed by emptying the Trash are under <b>Trash</b>.</li>
+<li>Search by name, or filter by Images, Video, Audio, Documents.</li>
+<li><b>Show hidden</b> reveals system files and names starting with <code>.</code> or <code>_</code>.</li>
+</ul>
+
+<h2>What the ratings mean</h2>
+<ul>
+<li><b>Likely:</b> the space is still free and the start of the file looks right.</li>
+<li><b>Maybe:</b> something could not be confirmed. Often the drive no longer records where every part of the file is.</li>
+<li><b>Unlikely:</b> the space is in use, empty, or holds other data.</li>
+</ul>
+<p>These are estimates. A Likely file can be broken and an Unlikely one can be fine. If a file matters, recover it and open it.</p>
+
+<h2>Recover</h2>
+<ol>
+<li>Tick files or folders, or the box in the list header for everything shown. Selections stay when you change folder.</li>
+<li>Click <b>Recover selected</b> and choose a folder on a <b>different drive</b>.</li>
+<li>Folders are recreated. Use <b>Open folder</b> when it finishes, then check that your files open.</li>
+</ol>
+
+<h2>When a file comes back broken</h2>
+<ul>
+<li>Large files saved in several pieces often cannot be put back together. A video may play only the beginning.</li>
+<li>In testing, files removed through the Trash have recovered worse than files deleted directly. The reason is not known yet.</li>
+<li>Overwritten data cannot be recovered by any setting.</li>
+</ul>
+
+<h2>Privacy</h2>
+<p>FileResque makes no network connections. It keeps a log of recoveries, including file names and destination paths, at <code>~/Library/Application Support/app.fileresque/audit.log</code>.</p>
+
+<h2>No guarantee</h2>
+<p>FileResque is free software with no warranty. It cannot promise that any file will come back, and you use it at your own risk. For data you cannot afford to lose, stop using the drive and talk to a professional recovery service.</p>
+
+<h2>License and help</h2>
+<p>GPL-3.0-or-later. You may use, study, change and share it. Anyone who distributes it, changed or not, free or paid, must also offer the source code under the same license.</p>
+<p><a href="https://github.com/__REPO__">Source code</a> · <a href="https://github.com/__REPO__/issues">Report a problem</a> (leave out private file names)</p>
+<p>© 2026 <a href="https://vyomadhiraworks.com">Vyoma Dhira Works</a></p>
+  </body>
+</html>

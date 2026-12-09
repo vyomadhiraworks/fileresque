@@ -1,0 +1,50 @@
+name: Deploy site
+
+# Publishes the static landing page in site/ to GitHub Pages.
+# One-time setup: repo Settings → Pages → Build and deployment → Source =
+# "GitHub Actions". After that, every push to main that touches site/ redeploys.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never run two deploys at once; let an in-flight one finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      # Point links, canonical URLs and the sitemap at this repository's site.
+      - name: fill in repository and site address
+        env:
+          REPO: ${{ github.repository }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          sed -i "s|__REPO__|$REPO|g; s|__SITE_URL__|${SITE_URL%/}|g" site/*.html site/*.txt site/*.xml
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

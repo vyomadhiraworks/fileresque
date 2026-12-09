@@ -1,0 +1,6 @@
+# The version the app is built and tested with. A newer Rust adds lint rules,
+# so raise this deliberately and rerun `cargo clippy` when you do.
+[toolchain]
+channel = "1.96.0"
+components = ["clippy", "rustfmt", "llvm-tools-preview"]
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin"]
